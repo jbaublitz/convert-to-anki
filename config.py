@@ -17,19 +17,15 @@ class Entry:
         self,
         word: str,
         definition: str,
-        gender: str | None,
         aspect: str | None,
         usage: str | None,
         part_of_speech: str | None,
-        charts: list[list[list[str]]] | None,
     ):
         self.word = word
         self.definition = definition
-        self.gender = gender
         self.aspect = aspect
         self.usage = usage
         self.part_of_speech = part_of_speech
-        self.charts = charts
 
     def get_word(self) -> str:
         """
@@ -42,12 +38,6 @@ class Entry:
         Get definition.
         """
         return self.definition
-
-    def get_gender(self) -> str | None:
-        """
-        Get gender.
-        """
-        return self.gender
 
     def get_aspect(self) -> str | None:
         """
@@ -66,12 +56,6 @@ class Entry:
         Get part of speech.
         """
         return self.part_of_speech
-
-    def get_charts(self) -> list[list[list[str]]] | None:
-        """
-        Get charts.
-        """
-        return self.charts
 
 
 class Config:
@@ -135,11 +119,9 @@ class TomlConfig(Config):
                     Entry(
                         dct["word"],
                         dct["definition"],
-                        dct.get("gender", None),
                         dct.get("aspect", None),
                         dct.get("usage", None),
                         dct.get("part_of_speech", None),
-                        dct.get("charts", None),
                     )
                     for dct in toml["words"]
                 ]
